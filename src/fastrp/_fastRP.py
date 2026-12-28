@@ -1,104 +1,124 @@
 import math
-from typing import List
+from pathlib import Path
 
 import torch
 from torch import Tensor
-import random
+from torch.nn.functional import normalize
 
 
 class FastRP:
+    """Compute one node embedding matrix per graph propagation step."""
 
-    edges_path: str
-    embeddings_path: str
-    k: int
-    s: int
-    d: int
-    A: torch.sparse.Tensor
-    L: torch.sparse.Tensor
-    R: torch.sparse.Tensor
-    adj_mat: torch.sparse
+    def __init__(
+        self,
+        edges_path: str | Path,
+        embeddings_path: str | Path | None = None,
+        k: int = 3,
+        s: int = 3,
+        d: int = 8,
+        beta: float = -0.9,
+        directed: bool = False,
+        device: str | torch.device = "cpu",
+        seed: int = 42,
+    ):
+        for name, value in (("k", k), ("s", s), ("d", d)):
+            if value < 1:
+                raise ValueError(f"{name} must be >= 1, got {value}")
+        if not math.isfinite(beta):
+            raise ValueError(f"beta must be finite, got {beta}")
 
-    def __init__(self,
-                 edges_path: str,
-                 embeddings_path: str = None,
-                 k: int = 3,
-                 s: int = 3,
-                 d: int = 8,
-                 beta: float = -0.9):
-        torch.random.manual_seed(42)
-        self.edges_path = edges_path
-        self.embeddings_path = embeddings_path
+        self.device = torch.device(device)
+        if self.device.type not in ("cpu", "cuda"):
+            raise ValueError(f"expected a CPU or CUDA device, got {self.device}")
+        if self.device.type == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError(f"device '{device}' requested but CUDA is not available")
+
         self.k = k
         self.s = s
         self.d = d
+        self.beta = beta
 
-        self.adj_mat = self._load_adj_matrix()
-        print("Adjacency matrix loaded")
+        coo = self._load_adj_matrix(edges_path, directed)
+        n = coo.shape[0]
+        rows = coo.indices()[0]
+        # Coalescing sums repeated edges, so count their weights in each degree.
+        degrees = torch.zeros(n, dtype=torch.float32, device=coo.device)
+        degrees.index_add_(0, rows, coo.values())
+        safe_degrees = degrees.clamp_min(1)
+        self.adj_mat = coo.to_sparse_csr()
+        self.A = torch.sparse_csr_tensor(
+            self.adj_mat.crow_indices(),
+            self.adj_mat.col_indices(),
+            self.adj_mat.values() / safe_degrees[rows],
+            size=coo.shape,
+            check_invariants=True,
+        )
+        self._projection_scale = (safe_degrees / (2 * n)).pow(beta)
 
-        self.A = self._calculate_Dinv().matmul(self.adj_mat)
-        print("Transition matrix constructed")
-
-        self.L = torch.pow(self._calculate_L_matrix(), beta)
-        print("L matrix constructed")
-
-        if embeddings_path:
-            pass
-            self.R = self._load_embeddings_matrix()
-            self.d = self.R.shape[1]
-            print("Starting embeddings loaded from " + embeddings_path)
-            print("Embedding dimension: " + str(self.d))
-
+        if embeddings_path is None:
+            self.R = self._random_projection(n, seed)
         else:
-            self.R = self._random_projection()
-            print("R matrix constructed")
+            embeddings = torch.load(
+                embeddings_path, weights_only=True, map_location=self.device
+            )
+            if not isinstance(embeddings, Tensor) or embeddings.ndim != 2:
+                raise ValueError("initial embeddings must be a 2D tensor")
+            if embeddings.shape[0] != n or embeddings.shape[1] == 0:
+                raise ValueError(
+                    f"initial embeddings must have {n} rows and at least one column, "
+                    f"got shape {tuple(embeddings.shape)}"
+                )
+            self.R = embeddings.detach().to_dense().float()
+            self.d = self.R.shape[1]
 
-    def _load_embeddings_matrix(self):
-        m = torch.load(self.embeddings_path).float()
-        return m
+    def _load_adj_matrix(self, edges_path: str | Path, directed: bool) -> Tensor:
+        edges = torch.load(edges_path, weights_only=True, map_location="cpu")
+        if (
+            not isinstance(edges, Tensor)
+            or edges.layout != torch.strided
+            or edges.ndim != 2
+            or edges.shape[1] != 2
+            or edges.shape[0] == 0
+        ):
+            raise ValueError("edges must be a non-empty dense tensor of shape [E, 2]")
+        if edges.dtype not in (
+            torch.int64,
+            torch.int32,
+            torch.int16,
+            torch.int8,
+            torch.uint8,
+        ):
+            raise ValueError("edge node IDs must be integers")
 
-    def _calculate_Dinv(self) -> torch.sparse.Tensor:
-        diags = self.calculate_node_degrees(self.adj_mat)
-        return torch.sparse.spdiags(1/diags, torch.LongTensor([0]), self.adj_mat.shape)
+        min_id, max_id = edges.aminmax()
+        if min_id.item() < 0:
+            raise ValueError("edge node IDs must be non-negative")
+        n = max_id.item() + 1
+        # Validate IDs on the host before transferring the original edge list.
+        edges = edges.to(device=self.device, dtype=torch.long)
+        if not directed:
+            edges = torch.cat((edges, edges.flip((1,))))
 
-    def _calculate_L_matrix(self) -> torch.sparse.Tensor:
-        diags = self.calculate_node_degrees(self.adj_mat) / (2 * self.adj_mat.shape[0])
-        return torch.sparse.spdiags(diags, torch.LongTensor([0]), self.adj_mat.shape)
+        values = torch.ones(edges.shape[0], dtype=torch.float32, device=edges.device)
+        return torch.sparse_coo_tensor(
+            edges.T, values, (n, n), check_invariants=True
+        ).coalesce()
 
-    def _load_adj_matrix(self) -> torch.sparse.Tensor:
-        edges: torch.Tensor = torch.load(self.edges_path)
-        edges_other_direction = torch.index_select(edges, 1, torch.LongTensor([1, 0]))
+    def _random_projection(self, n: int, seed: int) -> Tensor:
+        generator = torch.Generator(device="cpu").manual_seed(seed)
+        samples = torch.rand(n, self.d, generator=generator, dtype=torch.float32)
+        threshold = 1 / (2 * self.s)
+        magnitude = math.sqrt(self.s)
+        projection = torch.zeros_like(samples)
+        projection.masked_fill_(samples < threshold, magnitude)
+        projection.masked_fill_(samples > 1 - threshold, -magnitude)
+        return projection.to(self.device)
 
-        num_vertices = edges.max() + 1
-        return torch.sparse_coo_tensor(torch.cat((edges, edges_other_direction)).t(), [1.0 for _ in range(edges.shape[0]*2)],
-                                       (num_vertices, num_vertices))
-
-    @staticmethod
-    def calculate_node_degrees(matrix: torch.sparse.Tensor) -> torch.sparse.Tensor:
-        return matrix.sum(dim=0).to_dense()
-
-    def run(self) -> List[Tensor]:
-        _Ns: List[Tensor] = []
-        N_i: Tensor = torch.nn.functional.normalize(self.A.matmul(self.L.matmul(self.R)).to_dense())
-        print("N1 done")
-        _Ns.append(N_i.detach().clone())
-        for i in range(self.k-1):
-            N_i = torch.nn.functional.normalize(self.A.matmul(N_i))
-            _Ns.append(N_i.detach().clone())
-            print("N"+str(i+2) + " done")
-
-        return _Ns
-
-    def _random_projection(self) -> torch.Tensor:
-        one_over_2_s = 1 / (2 * self.s)
-        sqrt_s = math.sqrt(self.s)
-        projection_values = []
-        for _ in range(self.adj_mat.shape[0] * self.d):
-            r = random.random()
-            if r < one_over_2_s:
-                projection_values.append(sqrt_s)
-            elif r > (1 - one_over_2_s):
-                projection_values.append(-sqrt_s)
-            else:
-                projection_values.append(0)
-
-        return torch.tensor(projection_values).reshape((self.adj_mat.shape[0], self.d)).to_sparse_coo()
+    def run(self) -> list[Tensor]:
+        """Return the row-normalized embeddings for steps 1 through k."""
+        current = self.R * self._projection_scale[:, None]
+        embeddings = []
+        for _ in range(self.k):
+            current = normalize(torch.sparse.mm(self.A, current), dim=1)
+            embeddings.append(current)
+        return embeddings

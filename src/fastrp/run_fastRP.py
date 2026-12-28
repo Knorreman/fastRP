@@ -1,96 +1,96 @@
 import argparse
+import logging
+import math
+from pathlib import Path
 
 import torch
 
-import os
-from _fastRP import FastRP
+from ._fastRP import FastRP
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+logger = logging.getLogger(__name__)
 
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="FastRP graph embeddings")
     parser.add_argument(
-        "--embeddings_path",
-        default=None,
-        type=str,
-        help="Path to a pyTorch tensor file containing embedding vectors"
+        "--edges_path", required=True, type=Path, help="PyTorch edge tensor [E, 2]"
     )
     parser.add_argument(
-        "--edges_path",
-        type=str,
-        help="Path to a pyTorch tensor file containing edges"
-    )
-
-    parser.add_argument(
-        "--beta",
-        default=-0.9,
-        type=str,
-        help="beta param from the paper"
+        "--embeddings_path", type=Path, help="Initial PyTorch node embeddings [N, d]"
     )
     parser.add_argument(
-        "--dims",
-        default=100,
-        type=str,
-        help="Embedding dimensions (If not using a provided embeddings file)"
+        "--beta", default=-0.9, type=float, help="Degree exponent (default: -0.9)"
     )
-
-
-    def list_of_floats(arg):
-        return list(map(float, arg.split(',')))
+    parser.add_argument(
+        "--dims", default=100, type=int, help="Random projection width (default: 100)"
+    )
     parser.add_argument(
         "--weights",
-        default=[1.0, 1.0],
-        type=list_of_floats,
-        help="Iteration weights (ex = --weights 0.8,0.7)"
+        default="1.0,1.0",
+        help="Comma-separated iteration weights (default: 1.0,1.0)",
     )
     parser.add_argument(
         "--r0",
         default=1.0,
         type=float,
-        help="Self weight (only applicable if you provide an embeddings file)"
+        help="Weight for supplied initial embeddings (default: 1.0)",
     )
     parser.add_argument(
         "--output_path_prefix",
         required=True,
-        type=str,
-        help="Where to save the new embeddings file"
+        help="Directory and optional filename prefix for the output .pt file",
+    )
+    parser.add_argument(
+        "--directed", action="store_true", help="Use edges in the supplied direction"
+    )
+    parser.add_argument(
+        "--device", default="cpu", help="PyTorch device, e.g. 'cpu' or 'cuda:0'"
+    )
+    parser.add_argument(
+        "-v", "--verbose", action="store_true", help="Enable debug logging"
+    )
+    args = parser.parse_args()
+
+    try:
+        weights = [float(weight) for weight in args.weights.split(",")]
+    except ValueError:
+        parser.error("--weights must be a comma-separated list of numbers")
+    if not all(map(math.isfinite, weights)):
+        parser.error("--weights must be finite")
+    if args.embeddings_path is not None and not math.isfinite(args.r0):
+        parser.error("--r0 must be finite")
+
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(levelname)s: %(message)s",
+    )
+    model = FastRP(
+        edges_path=args.edges_path,
+        embeddings_path=args.embeddings_path,
+        k=len(weights),
+        d=args.dims,
+        beta=args.beta,
+        directed=args.directed,
+        device=args.device,
+    )
+    logger.debug(
+        "Embedding %d nodes on %s for %d steps", model.R.shape[0], model.device, model.k
     )
 
-    opts = parser.parse_args()
+    combined = torch.zeros_like(model.R)
+    base = f"no_init_{model.d}"
+    if args.embeddings_path is not None:
+        combined.add_(model.R, alpha=args.r0)
+        base = args.embeddings_path.stem
+    for weight, embedding in zip(weights, model.run(), strict=True):
+        combined.add_(embedding, alpha=weight)
 
-    edges_path: str = opts.edges_path
-    embeddings_path: str = opts.embeddings_path
-    print("Loading edges from " + edges_path)
-    if embeddings_path:
-        print("Loading embeddings from " + embeddings_path)
+    weight_suffix = "_".join(str(weight) for weight in weights)
+    full_path = Path(f"{args.output_path_prefix}{base}_{weight_suffix}.pt")
+    full_path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(combined.cpu(), full_path)
+    logger.info("Saved embeddings to %s", full_path)
 
-    weights = opts.weights
-    r0 = opts.r0
 
-    fastRP = FastRP(edges_path,
-                    embeddings_path,
-                    k=len(weights),
-                    d=opts.dims,
-                    beta=opts.beta)
-
-    results = fastRP.run()
-
-    d = fastRP.d
-    n = fastRP.adj_mat.shape[0]
-
-    N = torch.zeros((n, d))
-
-    if embeddings_path:
-        N += r0 * fastRP.R
-
-    for i, _N in enumerate(results):
-        N += weights[i] * _N
-
-    print(N)
-
-    if embeddings_path:
-        file_name = os.path.split(embeddings_path)[-1].split(".")[0] + f"_{weights}"
-    else:
-        file_name = f"no_init_{d}_{weights}"
-    full_file_path = opts.output_path_prefix + file_name + ".pt"
-    print("Saving embeddings file to: " + full_file_path)
-    torch.save(N, full_file_path)
+if __name__ == "__main__":
+    main()
