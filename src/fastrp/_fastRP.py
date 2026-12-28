@@ -42,7 +42,7 @@ class FastRP:
         n = coo.shape[0]
         rows = coo.indices()[0]
         # Coalescing sums repeated edges, so count their weights in each degree.
-        degrees = torch.zeros(n, dtype=torch.float32)
+        degrees = torch.zeros(n, dtype=torch.float32, device=coo.device)
         degrees.index_add_(0, rows, coo.values())
         safe_degrees = degrees.clamp_min(1)
         self.adj_mat = coo.to_sparse_csr()
@@ -52,8 +52,8 @@ class FastRP:
             self.adj_mat.values() / safe_degrees[rows],
             size=coo.shape,
             check_invariants=True,
-        ).to(self.device)
-        self._projection_scale = (safe_degrees / (2 * n)).pow(beta).to(self.device)
+        )
+        self._projection_scale = (safe_degrees / (2 * n)).pow(beta)
 
         if embeddings_path is None:
             self.R = self._random_projection(n, seed)
@@ -71,8 +71,7 @@ class FastRP:
             self.R = embeddings.detach().to_dense().float()
             self.d = self.R.shape[1]
 
-    @staticmethod
-    def _load_adj_matrix(edges_path: str | Path, directed: bool) -> Tensor:
+    def _load_adj_matrix(self, edges_path: str | Path, directed: bool) -> Tensor:
         edges = torch.load(edges_path, weights_only=True, map_location="cpu")
         if (
             not isinstance(edges, Tensor)
@@ -91,15 +90,16 @@ class FastRP:
         ):
             raise ValueError("edge node IDs must be integers")
 
-        edges = edges.long()
         min_id, max_id = edges.aminmax()
         if min_id.item() < 0:
             raise ValueError("edge node IDs must be non-negative")
         n = max_id.item() + 1
+        # Validate IDs on the host before transferring the original edge list.
+        edges = edges.to(device=self.device, dtype=torch.long)
         if not directed:
             edges = torch.cat((edges, edges.flip((1,))))
 
-        values = torch.ones(edges.shape[0], dtype=torch.float32)
+        values = torch.ones(edges.shape[0], dtype=torch.float32, device=edges.device)
         return torch.sparse_coo_tensor(
             edges.T, values, (n, n), check_invariants=True
         ).coalesce()

@@ -49,6 +49,8 @@ class FastRPTest(unittest.TestCase):
                         directed=directed,
                         device=device,
                     )
+                    self.assertEqual(model.adj_mat.device, torch.device(device))
+                    self.assertEqual(model.A.device, torch.device(device))
                     steps = model.run()
                     self.assertEqual(len(steps), 3)
                     for step in steps:

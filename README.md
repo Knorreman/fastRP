@@ -20,7 +20,7 @@ fastrp --edges_path edges.pt --dims 100 --weights 1.0,1.0 --output_path_prefix r
 
 This saves a CPU tensor to `results/no_init_100_1.0_1.0.pt`. The edge file must be a non-empty integer tensor of shape `[E, 2]` saved with `torch.save`. Node IDs are zero-based, and output row `i` represents node `i`. The row count is the largest node ID plus one. Repeated edges contribute according to their multiplicity.
 
-FastRP adds reverse edges by default. Pass `--directed` to use each pair as supplied. For a directed edge `(u, v)`, row `u` aggregates from row `v`, using outgoing degrees for scaling. Pass `--device cuda:0` to run on CUDA.
+FastRP adds reverse edges by default. Pass `--directed` to use each pair as supplied. For a directed edge `(u, v)`, row `u` aggregates from row `v`, using outgoing degrees for scaling. Pass `--device cuda:0` to build the graph and propagate embeddings on CUDA.
 
 To start from an existing `[N, d]` feature tensor, pass `--embeddings_path features.pt`. The tensor's width determines the output dimension. The CLI adds the original feature tensor weighted by `--r0` to the weighted sum of the propagation steps.
 
