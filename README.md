@@ -24,6 +24,10 @@ FastRP adds reverse edges by default. Pass `--directed` to use each pair as supp
 
 To start from an existing `[N, d]` feature tensor, pass `--embeddings_path features.pt`. The tensor's width determines the output dimension. The CLI adds the original feature tensor weighted by `--r0` to the weighted sum of the propagation steps.
 
+Use `--sparsity` to set the inverse density of the random projection. The default `legacy` propagation mode normalizes each step before the next hop. The `raw` mode implements the unnormalized recurrence and degree scaling from Algorithm 1 of the paper. The `normalized-hops` mode uses that recurrence and normalizes each hop before the weighted sum, as in the authors' BlogCatalog notebook.
+
+See the [tuning report](benchmarks/TUNING.md) for measured configurations, including late-hop weights and the accuracy and runtime tradeoffs of wider embeddings.
+
 ## Python API
 
 ```python

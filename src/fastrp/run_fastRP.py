@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 
-from ._fastRP import FastRP
+from ._fastRP import PROPAGATION_MODES, FastRP
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +23,18 @@ def main() -> None:
     )
     parser.add_argument(
         "--dims", default=100, type=int, help="Random projection width (default: 100)"
+    )
+    parser.add_argument(
+        "--sparsity",
+        default=3,
+        type=int,
+        help="Inverse projection density (default: 3)",
+    )
+    parser.add_argument(
+        "--propagation",
+        choices=PROPAGATION_MODES,
+        default="legacy",
+        help="Hop normalization mode (default: legacy)",
     )
     parser.add_argument(
         "--weights",
@@ -68,6 +80,7 @@ def main() -> None:
         edges_path=args.edges_path,
         embeddings_path=args.embeddings_path,
         k=len(weights),
+        s=args.sparsity,
         d=args.dims,
         beta=args.beta,
         directed=args.directed,
@@ -82,7 +95,9 @@ def main() -> None:
     if args.embeddings_path is not None:
         combined.add_(model.R, alpha=args.r0)
         base = args.embeddings_path.stem
-    for weight, embedding in zip(weights, model.run(), strict=True):
+    for weight, embedding in zip(
+        weights, model.run(propagation=args.propagation), strict=True
+    ):
         combined.add_(embedding, alpha=weight)
 
     weight_suffix = "_".join(str(weight) for weight in weights)
