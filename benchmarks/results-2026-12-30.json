@@ -1,0 +1,1324 @@
+{
+  "Cora": {
+    "nodes": 2708,
+    "edges": 5278,
+    "splits": [
+      140,
+      500,
+      1000
+    ],
+    "quality": {
+      "Original features": [
+        {
+          "seed": 42,
+          "embedding_ms": 0.0004300018190406263,
+          "val_accuracy": 0.576,
+          "accuracy": 0.606,
+          "macro_f1": 0.5904996087234399,
+          "alpha": 1.0
+        }
+      ],
+      "Projected features": [
+        {
+          "seed": 13,
+          "embedding_ms": 9.00705600361107,
+          "val_accuracy": 0.388,
+          "accuracy": 0.41,
+          "macro_f1": 0.3925878520688698,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 9.868394998193253,
+          "val_accuracy": 0.388,
+          "accuracy": 0.394,
+          "macro_f1": 0.38315829818698044,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 9.183967995340936,
+          "val_accuracy": 0.438,
+          "accuracy": 0.414,
+          "macro_f1": 0.38873715378193496,
+          "alpha": 10.0
+        }
+      ],
+      "Feature diffusion": [
+        {
+          "seed": 42,
+          "embedding_ms": 34.40756299823988,
+          "val_accuracy": 0.774,
+          "accuracy": 0.803,
+          "macro_f1": 0.7898726384352545,
+          "alpha": 0.1
+        }
+      ],
+      "Spectral": [
+        {
+          "seed": 13,
+          "embedding_ms": 85.5250469976454,
+          "val_accuracy": 0.682,
+          "accuracy": 0.724,
+          "macro_f1": 0.7158397319196935,
+          "alpha": 1.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 97.59917100018356,
+          "val_accuracy": 0.668,
+          "accuracy": 0.689,
+          "macro_f1": 0.68861887102334,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 79.14941800117958,
+          "val_accuracy": 0.69,
+          "accuracy": 0.691,
+          "macro_f1": 0.6776899103937557,
+          "alpha": 1.0
+        }
+      ],
+      "DeepWalk": [
+        {
+          "seed": 13,
+          "embedding_ms": 5583.157586996094,
+          "val_accuracy": 0.664,
+          "accuracy": 0.66,
+          "macro_f1": 0.6555994208990956,
+          "alpha": 1.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 5592.599828996754,
+          "val_accuracy": 0.666,
+          "accuracy": 0.681,
+          "macro_f1": 0.6691559603466273,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 5555.810792000557,
+          "val_accuracy": 0.664,
+          "accuracy": 0.68,
+          "macro_f1": 0.6730010789682858,
+          "alpha": 1.0
+        }
+      ],
+      "FastRP": [
+        {
+          "seed": 13,
+          "embedding_ms": 11.431268998421729,
+          "val_accuracy": 0.482,
+          "accuracy": 0.442,
+          "macro_f1": 0.4424641117819194,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 6.2341709999600425,
+          "val_accuracy": 0.452,
+          "accuracy": 0.451,
+          "macro_f1": 0.4471164310027129,
+          "alpha": 10.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 70.94927499565529,
+          "val_accuracy": 0.44,
+          "accuracy": 0.43,
+          "macro_f1": 0.4304534491556563,
+          "alpha": 10.0
+        }
+      ],
+      "FastRP + features": [
+        {
+          "seed": 13,
+          "embedding_ms": 16.26463999855332,
+          "val_accuracy": 0.662,
+          "accuracy": 0.638,
+          "macro_f1": 0.6292218451668962,
+          "alpha": 1.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 96.05280600226251,
+          "val_accuracy": 0.608,
+          "accuracy": 0.645,
+          "macro_f1": 0.6398693300021951,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 13.825704998453148,
+          "val_accuracy": 0.664,
+          "accuracy": 0.667,
+          "macro_f1": 0.6546239706490498,
+          "alpha": 10.0
+        }
+      ],
+      "Projected feature diffusion": [
+        {
+          "seed": 13,
+          "embedding_ms": 16.23339800426038,
+          "val_accuracy": 0.67,
+          "accuracy": 0.673,
+          "macro_f1": 0.6713527667734611,
+          "alpha": 1.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 11.639188996923622,
+          "val_accuracy": 0.648,
+          "accuracy": 0.676,
+          "macro_f1": 0.6736825631209863,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 10.251261002849787,
+          "val_accuracy": 0.694,
+          "accuracy": 0.688,
+          "macro_f1": 0.680339230687259,
+          "alpha": 10.0
+        }
+      ]
+    },
+    "runtime": {
+      "FastRP/graph/cpu": [
+        {
+          "setup_ms": 3.246378997573629,
+          "propagate_ms": 3.53738600097131,
+          "total_ms": 6.783764998544939
+        },
+        {
+          "setup_ms": 3.2808660034788772,
+          "propagate_ms": 2.753554996161256,
+          "total_ms": 6.034420999640133
+        },
+        {
+          "setup_ms": 2.9550109975389205,
+          "propagate_ms": 2.737381000770256,
+          "total_ms": 5.692391998309176
+        },
+        {
+          "setup_ms": 2.8249710012460127,
+          "propagate_ms": 2.611242001876235,
+          "total_ms": 5.436213003122248
+        },
+        {
+          "setup_ms": 2.9577129971585236,
+          "propagate_ms": 2.752844004135113,
+          "total_ms": 5.710557001293637
+        },
+        {
+          "setup_ms": 2.621094994537998,
+          "propagate_ms": 2.817758999299258,
+          "total_ms": 5.438853993837256
+        },
+        {
+          "setup_ms": 2.927964997070376,
+          "propagate_ms": 3.0926430044928566,
+          "total_ms": 6.020608001563232
+        }
+      ],
+      "FastRP/graph/cuda": [
+        {
+          "setup_ms": 4.574184000375681,
+          "propagate_ms": 0.47482999798376113,
+          "total_ms": 5.049013998359442
+        },
+        {
+          "setup_ms": 2.771769002720248,
+          "propagate_ms": 0.4977549979230389,
+          "total_ms": 3.269524000643287
+        },
+        {
+          "setup_ms": 3.193827003997285,
+          "propagate_ms": 0.4734089961857535,
+          "total_ms": 3.6672360001830384
+        },
+        {
+          "setup_ms": 2.6645640027709305,
+          "propagate_ms": 1.0193950001848862,
+          "total_ms": 3.6839590029558167
+        },
+        {
+          "setup_ms": 3.3839399984572083,
+          "propagate_ms": 0.5314320005709305,
+          "total_ms": 3.915371999028139
+        },
+        {
+          "setup_ms": 2.749924002273474,
+          "propagate_ms": 0.6101909966673702,
+          "total_ms": 3.360114998940844
+        },
+        {
+          "setup_ms": 3.3980839943978935,
+          "propagate_ms": 0.4755890040541999,
+          "total_ms": 3.8736729984520935
+        }
+      ],
+      "FastRP/features/cpu": [
+        {
+          "setup_ms": 2.6194739984930493,
+          "propagate_ms": 6.000173001666553,
+          "total_ms": 8.619647000159603
+        },
+        {
+          "setup_ms": 3.575615002773702,
+          "propagate_ms": 3.7586659964290448,
+          "total_ms": 7.334280999202747
+        },
+        {
+          "setup_ms": 3.247487999033183,
+          "propagate_ms": 5.999474000418559,
+          "total_ms": 9.246961999451742
+        },
+        {
+          "setup_ms": 4.305442998884246,
+          "propagate_ms": 5.730471006245352,
+          "total_ms": 10.035914005129598
+        },
+        {
+          "setup_ms": 2.241656999103725,
+          "propagate_ms": 4.528183002548758,
+          "total_ms": 6.769840001652483
+        },
+        {
+          "setup_ms": 1.7309600007138215,
+          "propagate_ms": 2.753633998509031,
+          "total_ms": 4.484593999222852
+        },
+        {
+          "setup_ms": 1.8751019961200655,
+          "propagate_ms": 2.7154370036441833,
+          "total_ms": 4.590538999764249
+        }
+      ],
+      "FastRP/features/cuda": [
+        {
+          "setup_ms": 1.3096530019538477,
+          "propagate_ms": 0.45387399586616084,
+          "total_ms": 1.7635269978200085
+        },
+        {
+          "setup_ms": 5.0761300008161925,
+          "propagate_ms": 0.5500370025401935,
+          "total_ms": 5.626167003356386
+        },
+        {
+          "setup_ms": 1.849455999035854,
+          "propagate_ms": 0.5019059972255491,
+          "total_ms": 2.351361996261403
+        },
+        {
+          "setup_ms": 1.7815300016081892,
+          "propagate_ms": 0.6126810039859265,
+          "total_ms": 2.3942110055941157
+        },
+        {
+          "setup_ms": 1.2971300020581111,
+          "propagate_ms": 0.4438519972609356,
+          "total_ms": 1.7409819993190467
+        },
+        {
+          "setup_ms": 2.3522830015281215,
+          "propagate_ms": 0.5231710019870661,
+          "total_ms": 2.8754540035151877
+        },
+        {
+          "setup_ms": 1.674696002737619,
+          "propagate_ms": 0.43814099626615644,
+          "total_ms": 2.1128369990037754
+        }
+      ]
+    }
+  },
+  "CiteSeer": {
+    "nodes": 3327,
+    "edges": 4552,
+    "splits": [
+      120,
+      500,
+      1000
+    ],
+    "quality": {
+      "Original features": [
+        {
+          "seed": 42,
+          "embedding_ms": 0.00032000389182940125,
+          "val_accuracy": 0.598,
+          "accuracy": 0.615,
+          "macro_f1": 0.5861468808925728,
+          "alpha": 10.0
+        }
+      ],
+      "Projected features": [
+        {
+          "seed": 13,
+          "embedding_ms": 27.26296200125944,
+          "val_accuracy": 0.396,
+          "accuracy": 0.402,
+          "macro_f1": 0.37753545377162817,
+          "alpha": 100.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 26.82332700351253,
+          "val_accuracy": 0.374,
+          "accuracy": 0.381,
+          "macro_f1": 0.3542882370547851,
+          "alpha": 100.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 26.8636670007254,
+          "val_accuracy": 0.38,
+          "accuracy": 0.383,
+          "macro_f1": 0.3646868400561692,
+          "alpha": 100.0
+        }
+      ],
+      "Feature diffusion": [
+        {
+          "seed": 42,
+          "embedding_ms": 171.3453060001484,
+          "val_accuracy": 0.712,
+          "accuracy": 0.719,
+          "macro_f1": 0.6856094732071302,
+          "alpha": 1.0
+        }
+      ],
+      "Spectral": [
+        {
+          "seed": 13,
+          "embedding_ms": 97.96971199830296,
+          "val_accuracy": 0.502,
+          "accuracy": 0.471,
+          "macro_f1": 0.4348577911707044,
+          "alpha": 100.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 83.47008600685513,
+          "val_accuracy": 0.484,
+          "accuracy": 0.492,
+          "macro_f1": 0.46834206170032006,
+          "alpha": 100.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 93.8856169959763,
+          "val_accuracy": 0.5,
+          "accuracy": 0.466,
+          "macro_f1": 0.44565464796213816,
+          "alpha": 10.0
+        }
+      ],
+      "DeepWalk": [
+        {
+          "seed": 13,
+          "embedding_ms": 6026.939647999825,
+          "val_accuracy": 0.5,
+          "accuracy": 0.46,
+          "macro_f1": 0.4298944109670389,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 5979.978067000047,
+          "val_accuracy": 0.474,
+          "accuracy": 0.458,
+          "macro_f1": 0.42443309526190837,
+          "alpha": 10.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 6086.661723005818,
+          "val_accuracy": 0.474,
+          "accuracy": 0.458,
+          "macro_f1": 0.42626963445331373,
+          "alpha": 100.0
+        }
+      ],
+      "FastRP": [
+        {
+          "seed": 13,
+          "embedding_ms": 8.872176003933419,
+          "val_accuracy": 0.342,
+          "accuracy": 0.31,
+          "macro_f1": 0.29909337092382343,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 12.199378994409926,
+          "val_accuracy": 0.272,
+          "accuracy": 0.306,
+          "macro_f1": 0.28682590095191335,
+          "alpha": 100.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 7.492921999073587,
+          "val_accuracy": 0.3,
+          "accuracy": 0.286,
+          "macro_f1": 0.27355930062983297,
+          "alpha": 100.0
+        }
+      ],
+      "FastRP + features": [
+        {
+          "seed": 13,
+          "embedding_ms": 37.11332000239054,
+          "val_accuracy": 0.558,
+          "accuracy": 0.584,
+          "macro_f1": 0.5425944362169429,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 31.90065200033132,
+          "val_accuracy": 0.54,
+          "accuracy": 0.552,
+          "macro_f1": 0.5098808697753144,
+          "alpha": 100.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 31.72333099792013,
+          "val_accuracy": 0.552,
+          "accuracy": 0.562,
+          "macro_f1": 0.5283200094636505,
+          "alpha": 100.0
+        }
+      ],
+      "Projected feature diffusion": [
+        {
+          "seed": 13,
+          "embedding_ms": 30.423117997997906,
+          "val_accuracy": 0.606,
+          "accuracy": 0.627,
+          "macro_f1": 0.5828480242139251,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 27.761639998061582,
+          "val_accuracy": 0.576,
+          "accuracy": 0.589,
+          "macro_f1": 0.5430574089799612,
+          "alpha": 100.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 27.673073003825266,
+          "val_accuracy": 0.582,
+          "accuracy": 0.602,
+          "macro_f1": 0.565880365385635,
+          "alpha": 100.0
+        }
+      ]
+    },
+    "runtime": {
+      "FastRP/graph/cpu": [
+        {
+          "setup_ms": 5.266744003165513,
+          "propagate_ms": 1.1633100002654828,
+          "total_ms": 6.430054003430996
+        },
+        {
+          "setup_ms": 5.9822770053870045,
+          "propagate_ms": 1.2352159974398091,
+          "total_ms": 7.217493002826814
+        },
+        {
+          "setup_ms": 2.8725669981213287,
+          "propagate_ms": 0.9820119958021678,
+          "total_ms": 3.8545789939234965
+        },
+        {
+          "setup_ms": 2.961578000395093,
+          "propagate_ms": 0.8903010020731017,
+          "total_ms": 3.851879002468195
+        },
+        {
+          "setup_ms": 2.790641003230121,
+          "propagate_ms": 0.9294400006183423,
+          "total_ms": 3.7200810038484633
+        },
+        {
+          "setup_ms": 3.0169980018399656,
+          "propagate_ms": 0.9800409970921464,
+          "total_ms": 3.997038998932112
+        },
+        {
+          "setup_ms": 2.816877000441309,
+          "propagate_ms": 1.0084059977089055,
+          "total_ms": 3.8252829981502146
+        }
+      ],
+      "FastRP/graph/cuda": [
+        {
+          "setup_ms": 7.3423799985903315,
+          "propagate_ms": 0.5087789977551438,
+          "total_ms": 7.851158996345475
+        },
+        {
+          "setup_ms": 2.9250489969854243,
+          "propagate_ms": 0.5225319982855581,
+          "total_ms": 3.4475809952709824
+        },
+        {
+          "setup_ms": 2.740889998676721,
+          "propagate_ms": 0.46121900231810287,
+          "total_ms": 3.202109000994824
+        },
+        {
+          "setup_ms": 2.910637005697936,
+          "propagate_ms": 0.5087789977551438,
+          "total_ms": 3.4194160034530796
+        },
+        {
+          "setup_ms": 2.715803995670285,
+          "propagate_ms": 0.4725820035673678,
+          "total_ms": 3.188385999237653
+        },
+        {
+          "setup_ms": 2.9487150022760034,
+          "propagate_ms": 0.5219519953243434,
+          "total_ms": 3.470666997600347
+        },
+        {
+          "setup_ms": 2.7138329969602637,
+          "propagate_ms": 0.4613999990397133,
+          "total_ms": 3.175232995999977
+        }
+      ],
+      "FastRP/features/cpu": [
+        {
+          "setup_ms": 6.069005998142529,
+          "propagate_ms": 1.2215220049256459,
+          "total_ms": 7.290528003068175
+        },
+        {
+          "setup_ms": 4.217818001052365,
+          "propagate_ms": 1.29111699789064,
+          "total_ms": 5.508934998943005
+        },
+        {
+          "setup_ms": 1.3692150023416616,
+          "propagate_ms": 0.9723689945531078,
+          "total_ms": 2.3415839968947694
+        },
+        {
+          "setup_ms": 1.4082429988775402,
+          "propagate_ms": 54.50949799705995,
+          "total_ms": 55.91774099593749
+        },
+        {
+          "setup_ms": 1.432567005394958,
+          "propagate_ms": 1.243075996171683,
+          "total_ms": 2.675643001566641
+        },
+        {
+          "setup_ms": 1.500741003837902,
+          "propagate_ms": 0.8765980019234121,
+          "total_ms": 2.377339005761314
+        },
+        {
+          "setup_ms": 1.3234340003691614,
+          "propagate_ms": 0.8908599993446842,
+          "total_ms": 2.2142939997138456
+        }
+      ],
+      "FastRP/features/cuda": [
+        {
+          "setup_ms": 1.350901002297178,
+          "propagate_ms": 0.49073500122176483,
+          "total_ms": 1.8416360035189427
+        },
+        {
+          "setup_ms": 1.5552440017927438,
+          "propagate_ms": 0.5527690009330399,
+          "total_ms": 2.1080130027257837
+        },
+        {
+          "setup_ms": 1.325545999861788,
+          "propagate_ms": 0.47453200386371464,
+          "total_ms": 1.8000780037255026
+        },
+        {
+          "setup_ms": 1.792644994566217,
+          "propagate_ms": 0.5463880006573163,
+          "total_ms": 2.3390329952235334
+        },
+        {
+          "setup_ms": 1.3615930001833476,
+          "propagate_ms": 0.4873849975410849,
+          "total_ms": 1.8489779977244325
+        },
+        {
+          "setup_ms": 1.410842000041157,
+          "propagate_ms": 0.5324040030245669,
+          "total_ms": 1.943246003065724
+        },
+        {
+          "setup_ms": 1.288896004552953,
+          "propagate_ms": 0.47431200073333457,
+          "total_ms": 1.7632080052862875
+        }
+      ]
+    }
+  },
+  "PubMed": {
+    "nodes": 19717,
+    "edges": 44324,
+    "splits": [
+      60,
+      500,
+      1000
+    ],
+    "quality": {
+      "Original features": [
+        {
+          "seed": 42,
+          "embedding_ms": 0.0003910026862286031,
+          "val_accuracy": 0.728,
+          "accuracy": 0.73,
+          "macro_f1": 0.7322104312303949,
+          "alpha": 10.0
+        }
+      ],
+      "Projected features": [
+        {
+          "seed": 13,
+          "embedding_ms": 18.202174003818072,
+          "val_accuracy": 0.638,
+          "accuracy": 0.662,
+          "macro_f1": 0.66206037178453,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 17.860476997157093,
+          "val_accuracy": 0.64,
+          "accuracy": 0.635,
+          "macro_f1": 0.6397381458008117,
+          "alpha": 10.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 18.18661199649796,
+          "val_accuracy": 0.642,
+          "accuracy": 0.6,
+          "macro_f1": 0.6005354294196231,
+          "alpha": 100.0
+        }
+      ],
+      "Feature diffusion": [
+        {
+          "seed": 42,
+          "embedding_ms": 153.46208800474415,
+          "val_accuracy": 0.794,
+          "accuracy": 0.791,
+          "macro_f1": 0.7851327248298374,
+          "alpha": 1.0
+        }
+      ],
+      "Spectral": [
+        {
+          "seed": 13,
+          "embedding_ms": 420.25950999959605,
+          "val_accuracy": 0.652,
+          "accuracy": 0.644,
+          "macro_f1": 0.6187945024925078,
+          "alpha": 10.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 435.56679999892367,
+          "val_accuracy": 0.632,
+          "accuracy": 0.671,
+          "macro_f1": 0.6450395736387861,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 402.76967100362526,
+          "val_accuracy": 0.66,
+          "accuracy": 0.639,
+          "macro_f1": 0.6150667987111734,
+          "alpha": 100.0
+        }
+      ],
+      "DeepWalk": [
+        {
+          "seed": 13,
+          "embedding_ms": 49001.52386799891,
+          "val_accuracy": 0.696,
+          "accuracy": 0.686,
+          "macro_f1": 0.6664396034815528,
+          "alpha": 100.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 48590.65804999409,
+          "val_accuracy": 0.7,
+          "accuracy": 0.678,
+          "macro_f1": 0.6592013809906475,
+          "alpha": 10.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 48408.84022499813,
+          "val_accuracy": 0.708,
+          "accuracy": 0.692,
+          "macro_f1": 0.6652144764097189,
+          "alpha": 100.0
+        }
+      ],
+      "FastRP": [
+        {
+          "seed": 13,
+          "embedding_ms": 109.31149100360926,
+          "val_accuracy": 0.4,
+          "accuracy": 0.358,
+          "macro_f1": 0.3461206306473361,
+          "alpha": 100.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 76.88618099928135,
+          "val_accuracy": 0.404,
+          "accuracy": 0.389,
+          "macro_f1": 0.37676185914658383,
+          "alpha": 0.01
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 80.24159200431313,
+          "val_accuracy": 0.396,
+          "accuracy": 0.396,
+          "macro_f1": 0.3822866145428507,
+          "alpha": 100.0
+        }
+      ],
+      "FastRP + features": [
+        {
+          "seed": 13,
+          "embedding_ms": 87.59392100182595,
+          "val_accuracy": 0.75,
+          "accuracy": 0.761,
+          "macro_f1": 0.7549630816016335,
+          "alpha": 1.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 148.54403399658622,
+          "val_accuracy": 0.762,
+          "accuracy": 0.748,
+          "macro_f1": 0.7415684006634565,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 93.79920400533592,
+          "val_accuracy": 0.77,
+          "accuracy": 0.756,
+          "macro_f1": 0.747975497118747,
+          "alpha": 1.0
+        }
+      ],
+      "Projected feature diffusion": [
+        {
+          "seed": 13,
+          "embedding_ms": 47.72789500566432,
+          "val_accuracy": 0.744,
+          "accuracy": 0.757,
+          "macro_f1": 0.7524225513021371,
+          "alpha": 1.0
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 32.44589499809081,
+          "val_accuracy": 0.766,
+          "accuracy": 0.73,
+          "macro_f1": 0.731331435168398,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 32.26107999944361,
+          "val_accuracy": 0.752,
+          "accuracy": 0.745,
+          "macro_f1": 0.7463019489042794,
+          "alpha": 1.0
+        }
+      ]
+    },
+    "runtime": {
+      "FastRP/graph/cpu": [
+        {
+          "setup_ms": 16.835208996781148,
+          "propagate_ms": 27.167707004991826,
+          "total_ms": 44.002916001772974
+        },
+        {
+          "setup_ms": 15.616087002854329,
+          "propagate_ms": 26.489351999771316,
+          "total_ms": 42.105439002625644
+        },
+        {
+          "setup_ms": 16.985319001832977,
+          "propagate_ms": 26.716107000538614,
+          "total_ms": 43.70142600237159
+        },
+        {
+          "setup_ms": 15.439251998031978,
+          "propagate_ms": 26.23418200528249,
+          "total_ms": 41.67343400331447
+        },
+        {
+          "setup_ms": 16.973546000372153,
+          "propagate_ms": 27.022018999559805,
+          "total_ms": 43.99556499993196
+        },
+        {
+          "setup_ms": 15.456065004400443,
+          "propagate_ms": 27.077169994299766,
+          "total_ms": 42.53323499870021
+        },
+        {
+          "setup_ms": 17.14897099736845,
+          "propagate_ms": 28.08467899740208,
+          "total_ms": 45.23364999477053
+        }
+      ],
+      "FastRP/graph/cuda": [
+        {
+          "setup_ms": 14.586461998987943,
+          "propagate_ms": 2.3610979988006875,
+          "total_ms": 16.94755999778863
+        },
+        {
+          "setup_ms": 13.698215996555518,
+          "propagate_ms": 2.245575000415556,
+          "total_ms": 15.943790996971074
+        },
+        {
+          "setup_ms": 18.97914399887668,
+          "propagate_ms": 2.3060970052029006,
+          "total_ms": 21.28524100407958
+        },
+        {
+          "setup_ms": 14.625690993852913,
+          "propagate_ms": 2.319778999662958,
+          "total_ms": 16.94546999351587
+        },
+        {
+          "setup_ms": 18.641236994881183,
+          "propagate_ms": 2.295295002113562,
+          "total_ms": 20.936531996994745
+        },
+        {
+          "setup_ms": 13.562128995545208,
+          "propagate_ms": 2.2707710013492033,
+          "total_ms": 15.832899996894412
+        },
+        {
+          "setup_ms": 19.754897999519017,
+          "propagate_ms": 2.3072469994076528,
+          "total_ms": 22.06214499892667
+        }
+      ],
+      "FastRP/features/cpu": [
+        {
+          "setup_ms": 9.104636003030464,
+          "propagate_ms": 26.233452001179103,
+          "total_ms": 35.33808800420957
+        },
+        {
+          "setup_ms": 6.504780001705512,
+          "propagate_ms": 26.72443999472307,
+          "total_ms": 33.22921999642858
+        },
+        {
+          "setup_ms": 5.841308004164603,
+          "propagate_ms": 24.844526997185312,
+          "total_ms": 30.685835001349915
+        },
+        {
+          "setup_ms": 6.468873005360365,
+          "propagate_ms": 25.82525099569466,
+          "total_ms": 32.294124001055025
+        },
+        {
+          "setup_ms": 5.466893999255262,
+          "propagate_ms": 23.217113994178362,
+          "total_ms": 28.684007993433625
+        },
+        {
+          "setup_ms": 6.4220099957310595,
+          "propagate_ms": 27.27414599939948,
+          "total_ms": 33.69615599513054
+        },
+        {
+          "setup_ms": 5.993342994770501,
+          "propagate_ms": 24.386507000599522,
+          "total_ms": 30.379849995370023
+        }
+      ],
+      "FastRP/features/cuda": [
+        {
+          "setup_ms": 8.55589599814266,
+          "propagate_ms": 2.297025996085722,
+          "total_ms": 10.852921994228382
+        },
+        {
+          "setup_ms": 4.22141799936071,
+          "propagate_ms": 2.3250810045283288,
+          "total_ms": 6.546499003889039
+        },
+        {
+          "setup_ms": 3.2150970000657253,
+          "propagate_ms": 2.298585997777991,
+          "total_ms": 5.513682997843716
+        },
+        {
+          "setup_ms": 4.164786994806491,
+          "propagate_ms": 2.30786700558383,
+          "total_ms": 6.472654000390321
+        },
+        {
+          "setup_ms": 3.3154880002257414,
+          "propagate_ms": 2.230411999335047,
+          "total_ms": 5.545899999560788
+        },
+        {
+          "setup_ms": 3.9965899995877407,
+          "propagate_ms": 2.319357001397293,
+          "total_ms": 6.315947000985034
+        },
+        {
+          "setup_ms": 3.4962800054927357,
+          "propagate_ms": 2.1888219998800196,
+          "total_ms": 5.685102005372755
+        }
+      ]
+    }
+  },
+  "ogbn-arxiv": {
+    "nodes": 169343,
+    "edges": 1157799,
+    "splits": [
+      90941,
+      29799,
+      48603
+    ],
+    "quality": {
+      "Original features": [
+        {
+          "seed": 42,
+          "embedding_ms": 0.0005600013537332416,
+          "val_accuracy": 0.4889761401389308,
+          "accuracy": 0.46826327592946937,
+          "macro_f1": 0.16300030368855184,
+          "alpha": 0.01
+        }
+      ],
+      "Projected features": [
+        {
+          "seed": 13,
+          "embedding_ms": 0.0009499999578110874,
+          "val_accuracy": 0.4889761401389308,
+          "accuracy": 0.46826327592946937,
+          "macro_f1": 0.16300030368855184,
+          "alpha": 0.01
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 0.0019210056052543223,
+          "val_accuracy": 0.4889761401389308,
+          "accuracy": 0.46826327592946937,
+          "macro_f1": 0.16300030368855184,
+          "alpha": 0.01
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 0.0020410006982274354,
+          "val_accuracy": 0.4889761401389308,
+          "accuracy": 0.46826327592946937,
+          "macro_f1": 0.16300030368855184,
+          "alpha": 0.01
+        }
+      ],
+      "Feature diffusion": [
+        {
+          "seed": 42,
+          "embedding_ms": 814.8157710020314,
+          "val_accuracy": 0.612503775294473,
+          "accuracy": 0.5973088080982656,
+          "macro_f1": 0.25819260118633097,
+          "alpha": 0.01
+        }
+      ],
+      "Spectral": [
+        {
+          "seed": 13,
+          "embedding_ms": 9574.02905300114,
+          "val_accuracy": 0.5131044665928387,
+          "accuracy": 0.4943727753430858,
+          "macro_f1": 0.19913809850452308,
+          "alpha": 0.01
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 10202.438614003768,
+          "val_accuracy": 0.5223329641934293,
+          "accuracy": 0.503693187663313,
+          "macro_f1": 0.20080281746866718,
+          "alpha": 1.0
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 10330.907479998132,
+          "val_accuracy": 0.5238095238095238,
+          "accuracy": 0.5066148180153488,
+          "macro_f1": 0.20538879553728404,
+          "alpha": 0.01
+        }
+      ],
+      "FastRP": [
+        {
+          "seed": 13,
+          "embedding_ms": 976.1898680008017,
+          "val_accuracy": 0.3333333333333333,
+          "accuracy": 0.32549431105075816,
+          "macro_f1": 0.04880804463999167,
+          "alpha": 0.01
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 957.2681590070715,
+          "val_accuracy": 0.34356857612671565,
+          "accuracy": 0.3391765940374051,
+          "macro_f1": 0.04813502211638667,
+          "alpha": 0.01
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 921.1096439976245,
+          "val_accuracy": 0.34615255545488105,
+          "accuracy": 0.3335390819496739,
+          "macro_f1": 0.04603892753067805,
+          "alpha": 0.1
+        }
+      ],
+      "FastRP + features": [
+        {
+          "seed": 13,
+          "embedding_ms": 989.2618550002226,
+          "val_accuracy": 0.5930400349005001,
+          "accuracy": 0.5787502829043475,
+          "macro_f1": 0.23946387908261446,
+          "alpha": 0.01
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 907.9072629974689,
+          "val_accuracy": 0.5930400349005001,
+          "accuracy": 0.5787502829043475,
+          "macro_f1": 0.23946387908261446,
+          "alpha": 0.01
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 905.4234659997746,
+          "val_accuracy": 0.5930400349005001,
+          "accuracy": 0.5787502829043475,
+          "macro_f1": 0.23946387908261446,
+          "alpha": 0.01
+        }
+      ],
+      "Projected feature diffusion": [
+        {
+          "seed": 13,
+          "embedding_ms": 798.9820309958304,
+          "val_accuracy": 0.612503775294473,
+          "accuracy": 0.5973088080982656,
+          "macro_f1": 0.25819260118633097,
+          "alpha": 0.01
+        },
+        {
+          "seed": 42,
+          "embedding_ms": 811.5293539958657,
+          "val_accuracy": 0.612503775294473,
+          "accuracy": 0.5973088080982656,
+          "macro_f1": 0.25819260118633097,
+          "alpha": 0.01
+        },
+        {
+          "seed": 71,
+          "embedding_ms": 856.8102839999483,
+          "val_accuracy": 0.612503775294473,
+          "accuracy": 0.5973088080982656,
+          "macro_f1": 0.25819260118633097,
+          "alpha": 0.01
+        }
+      ]
+    },
+    "runtime": {
+      "FastRP/graph/cpu": [
+        {
+          "setup_ms": 341.09545899991645,
+          "propagate_ms": 540.4257530026371,
+          "total_ms": 881.5212120025535
+        },
+        {
+          "setup_ms": 340.4761999991024,
+          "propagate_ms": 539.5510439993814,
+          "total_ms": 880.0272439984838
+        },
+        {
+          "setup_ms": 336.87175899831345,
+          "propagate_ms": 542.5982149972697,
+          "total_ms": 879.4699739955831
+        },
+        {
+          "setup_ms": 347.63992999796756,
+          "propagate_ms": 556.349976999627,
+          "total_ms": 903.9899069975945
+        },
+        {
+          "setup_ms": 336.75190299982205,
+          "propagate_ms": 535.2662520017475,
+          "total_ms": 872.0181550015695
+        },
+        {
+          "setup_ms": 341.77740000450285,
+          "propagate_ms": 542.5730289935018,
+          "total_ms": 884.3504289980046
+        },
+        {
+          "setup_ms": 347.3731099948054,
+          "propagate_ms": 550.7952140033012,
+          "total_ms": 898.1683239981066
+        }
+      ],
+      "FastRP/graph/cuda": [
+        {
+          "setup_ms": 164.2192010040162,
+          "propagate_ms": 62.617060997581575,
+          "total_ms": 226.8362620015978
+        },
+        {
+          "setup_ms": 165.22126000199933,
+          "propagate_ms": 62.090356994303875,
+          "total_ms": 227.3116169963032
+        },
+        {
+          "setup_ms": 167.35385799984215,
+          "propagate_ms": 62.751022996963,
+          "total_ms": 230.10488099680515
+        },
+        {
+          "setup_ms": 167.63558099773945,
+          "propagate_ms": 63.05781900300644,
+          "total_ms": 230.6934000007459
+        },
+        {
+          "setup_ms": 166.3744020042941,
+          "propagate_ms": 62.28316899796482,
+          "total_ms": 228.65757100225892
+        },
+        {
+          "setup_ms": 168.17218999494798,
+          "propagate_ms": 62.745543000346515,
+          "total_ms": 230.9177329952945
+        },
+        {
+          "setup_ms": 169.0051149998908,
+          "propagate_ms": 62.64798199845245,
+          "total_ms": 231.65309699834324
+        }
+      ],
+      "FastRP/features/cpu": [
+        {
+          "setup_ms": 229.22833699703915,
+          "propagate_ms": 542.0788770061336,
+          "total_ms": 771.3072140031727
+        },
+        {
+          "setup_ms": 243.56725600227946,
+          "propagate_ms": 555.0413119999575,
+          "total_ms": 798.608568002237
+        },
+        {
+          "setup_ms": 244.3743820040254,
+          "propagate_ms": 551.3791529956507,
+          "total_ms": 795.753534999676
+        },
+        {
+          "setup_ms": 249.170184994,
+          "propagate_ms": 561.0764990051393,
+          "total_ms": 810.2466839991393
+        },
+        {
+          "setup_ms": 241.21289000322577,
+          "propagate_ms": 548.8116350024939,
+          "total_ms": 790.0245250057196
+        },
+        {
+          "setup_ms": 242.8446409976459,
+          "propagate_ms": 538.6151119964779,
+          "total_ms": 781.4597529941238
+        },
+        {
+          "setup_ms": 232.2097450014553,
+          "propagate_ms": 541.1697790041217,
+          "total_ms": 773.379524005577
+        }
+      ],
+      "FastRP/features/cuda": [
+        {
+          "setup_ms": 60.00720299925888,
+          "propagate_ms": 61.291475998586975,
+          "total_ms": 121.29867899784585
+        },
+        {
+          "setup_ms": 62.965147000795696,
+          "propagate_ms": 62.23767499614041,
+          "total_ms": 125.20282199693611
+        },
+        {
+          "setup_ms": 60.80418099736562,
+          "propagate_ms": 61.96874799934449,
+          "total_ms": 122.7729289967101
+        },
+        {
+          "setup_ms": 62.2932070036768,
+          "propagate_ms": 62.602197998785414,
+          "total_ms": 124.89540500246221
+        },
+        {
+          "setup_ms": 60.52679300046293,
+          "propagate_ms": 61.73209199914709,
+          "total_ms": 122.25888499961002
+        },
+        {
+          "setup_ms": 64.23192500369623,
+          "propagate_ms": 61.88561499584466,
+          "total_ms": 126.1175399995409
+        },
+        {
+          "setup_ms": 59.88909900042927,
+          "propagate_ms": 62.22358899685787,
+          "total_ms": 122.11268799728714
+        }
+      ]
+    }
+  }
+}

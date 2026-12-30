@@ -5,6 +5,8 @@ import torch
 from torch import Tensor
 from torch.nn.functional import normalize
 
+PROPAGATION_MODES = ("legacy", "raw", "normalized-hops")
+
 
 class FastRP:
     """Compute one node embedding matrix per graph propagation step."""
@@ -53,7 +55,7 @@ class FastRP:
             size=coo.shape,
             check_invariants=True,
         )
-        self._projection_scale = (safe_degrees / (2 * n)).pow(beta)
+        self._degrees = degrees
 
         if embeddings_path is None:
             self.R = self._random_projection(n, seed)
@@ -114,11 +116,26 @@ class FastRP:
         projection.masked_fill_(samples > 1 - threshold, -magnitude)
         return projection.to(self.device)
 
-    def run(self) -> list[Tensor]:
-        """Return the row-normalized embeddings for steps 1 through k."""
-        current = self.R * self._projection_scale[:, None]
+    def run(self, *, propagation: str = "legacy") -> list[Tensor]:
+        """Return one embedding per hop, with the selected normalization."""
+        if propagation not in PROPAGATION_MODES:
+            raise ValueError(f"unknown propagation mode: {propagation}")
+
+        volume = (
+            2 * len(self._degrees) if propagation == "legacy" else self._degrees.sum()
+        )
+        scale = (self._degrees.clamp_min(1) / volume).pow(self.beta)
+        current = self.R * scale[:, None]
         embeddings = []
         for _ in range(self.k):
-            current = normalize(torch.sparse.mm(self.A, current), dim=1)
-            embeddings.append(current)
+            current = torch.sparse.mm(self.A, current)
+            if propagation == "legacy":
+                current = normalize(current, dim=1)
+            # The authors' notebook normalizes hops for merging only.
+            output = (
+                normalize(current, dim=1)
+                if propagation == "normalized-hops"
+                else current
+            )
+            embeddings.append(output)
         return embeddings

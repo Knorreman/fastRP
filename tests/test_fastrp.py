@@ -57,6 +57,18 @@ class FastRPTest(unittest.TestCase):
                         expected = normalize(transition @ expected, dim=1)
                         torch.testing.assert_close(step.cpu(), expected)
 
+                    expected = (
+                        self.features * (degrees / adjacency.sum()).pow(-0.9)[:, None]
+                    )
+                    raw = model.run(propagation="raw")
+                    displayed = model.run(propagation="normalized-hops")
+                    for raw_step, displayed_step in zip(raw, displayed, strict=True):
+                        expected = transition @ expected
+                        torch.testing.assert_close(raw_step.cpu(), expected)
+                        torch.testing.assert_close(
+                            displayed_step.cpu(), normalize(expected, dim=1)
+                        )
+
     def test_random_projection_uses_local_seed(self):
         state = torch.random.get_rng_state()
         first = FastRP(self.edges_path, d=32, seed=7).run()
@@ -89,6 +101,8 @@ class FastRPTest(unittest.TestCase):
             f"{self.directory / 'output'}/",
             "--r0",
             "0.5",
+            "--propagation",
+            "raw",
             "--weights",
             "2,-1",
         ]
@@ -96,7 +110,9 @@ class FastRPTest(unittest.TestCase):
         saved = torch.load(
             self.directory / "output" / "features_2.0_-1.0.pt", weights_only=True
         )
-        first, second = FastRP(self.edges_path, self.features_path, k=2).run()
+        first, second = FastRP(self.edges_path, self.features_path, k=2).run(
+            propagation="raw"
+        )
         torch.testing.assert_close(saved, 0.5 * self.features + 2 * first - second)
 
         command[-1] = "2,nope"
